@@ -38,10 +38,7 @@ fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i
         return 0;
     }
     var cur = doc;
-    let rest = if has_dot { filter[1..] } else { filter };
-    if rest.len == 0 {
-        return 1;
-    }
+    let rest = filter[1..];
     for seg in split(rest, '.') {
         if seg.len == 0 {
             return 1;
