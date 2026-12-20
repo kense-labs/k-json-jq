@@ -23,7 +23,11 @@ fn jq_diagnostic(rc: i64) -> const u8[:] {
 
 fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i64 {
     out = FilterResult { .. };
-    if filter.len == 0 || filter[0] != 46 {
+    if filter.len == 0 {
+        return 1;
+    }
+    let has_dot = filter[0] == 46;
+    if !has_dot {
         return 1;
     }
     if filter == "." {
@@ -34,7 +38,7 @@ fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i
         return 0;
     }
     var cur = doc;
-    let rest = filter[1..];
+    let rest = if has_dot { filter[1..] } else { filter };
     if rest.len == 0 {
         return 1;
     }
