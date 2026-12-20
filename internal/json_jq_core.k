@@ -1,4 +1,4 @@
-namespace core;
+namespace json_jq_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace json_jq;
 
 import std;
-import .internal.core;
+import .internal.json_jq_core;
 
 struct FilterResult {
     value: u8[..127] = "",
@@ -46,7 +46,7 @@ fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i
         if seg.len == 0 {
             return 1;
         }
-        let vs, ve, ok = core::select_field(cur, seg);
+        let vs, ve, ok = json_jq_core::select_field(cur, seg);
         if !ok {
             return 2;
         }
