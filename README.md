@@ -1,6 +1,6 @@
 # k-json-jq
 
-K0238 · 过滤表达式 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0238 · 过滤表达式 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 jq 风格路径过滤求值，支持根选择 (.)、字段链 (.a.b) 与 length 聚合，拒绝非法过滤器语法与缺失字段。
 
@@ -11,7 +11,7 @@ jq 风格路径过滤求值，支持根选择 (.)、字段链 (.a.b) 与 length 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import json_jq;`：
 
 ```sh
-k add kense-labs/k-json-jq --version "^0.1.0"
+k add kense-labs/k-json-jq --version "^0.1.1"
 k lock
 k audit
 ```
