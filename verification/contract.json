@@ -2,7 +2,7 @@
   "scope": "jq 风格路径过滤求值，支持根选择 (.)、字段链 (.a.b) 与 length 聚合，拒绝非法过滤器语法与缺失字段。",
   "domain": "覆盖合法路径、嵌套路径、length 过滤、缺失键与非法前缀过滤器共 32 组样本。",
   "mutant": [
-    "if filter == \".\" {",
-    "if filter == \".\" && false {"
+    "let has_dot = filter[0] == 46;",
+    "let has_dot = filter[0] != 46;"
   ]
 }
