@@ -28,5 +28,16 @@ fn main() {
     assert(json_jq::filter_values("{\"a\":", ".a", res) == 2);
     assert(json_jq::jq_diagnostic(0) == "ok");
     assert(json_jq::jq_diagnostic(3) == "value_too_large");
+    assert(json_jq::jq_diagnostic(4) == "type_mismatch");
+    assert(json_jq::is_valid_filter(".") && json_jq::is_valid_filter(".svc.port"));
+    assert(!json_jq::is_valid_filter("") && !json_jq::is_valid_filter("svc") && !json_jq::is_valid_filter("..a") && !json_jq::is_valid_filter(".a."));
+    assert(json_jq::exists(doc, ".svc.port") && !json_jq::exists(doc, ".svc.missing"));
+    var port: i64 = 0;
+    assert(json_jq::filter_i64(doc, ".svc.port", port) == 0 && port == 9090);
+    assert(json_jq::filter_i64(doc, ".svc.name", port) == 4);
+    var fb = str("");
+    assert(json_jq::filter_or_default(doc, ".svc.port", "80", fb) && fb[..] == "9090");
+    fb.clear();
+    assert(!json_jq::filter_or_default(doc, ".svc.missing", "80", fb) && fb[..] == "80");
     print("E2E OK");
 }

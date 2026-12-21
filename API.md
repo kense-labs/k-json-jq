@@ -3,8 +3,12 @@
 建议导入名为 `json_jq`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-filter_values(input, options) -> Result
-jq_diagnostic(error) -> Diagnostic
+filter_values(doc, filter, out) -> i64
+exists(doc, filter) -> bool
+filter_i64(doc, filter, out) -> i64
+filter_or_default(doc, filter, fallback, out) -> bool
+is_valid_filter(filter) -> bool
+jq_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

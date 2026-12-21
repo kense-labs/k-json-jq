@@ -2,6 +2,14 @@
 
 All notable changes to `k-json-jq` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `is_valid_filter`, `exists`, `filter_i64`, and `filter_or_default` query helpers.
+
+### Changed
+- Replaced `split` iterator in `filter_values` with a direct byte scan and avoided redundant `FilterResult` zero-fills.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

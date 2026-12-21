@@ -33,9 +33,10 @@ fn main() {
                 let rc = json_jq::filter_values(src, filt[..], res);
                 let actual = rc == 0;
                 let post = if expected {
-                    res.found && res.value[..] == want
+                    var iv: i64 = 0;
+                    res.found && res.value[..] == want && json_jq::exists(src, filt[..]) && json_jq::filter_i64(src, filt[..], iv) == 0
                 } else {
-                    !res.found && rc != 0
+                    !res.found && rc != 0 && !json_jq::exists(src, filt[..])
                 };
                 law(idx, expected, actual, post);
                 idx += 1;
