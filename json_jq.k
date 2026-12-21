@@ -38,7 +38,7 @@ fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i
         return 0;
     }
     var cur = doc;
-    let rest = filter[1..];
+    let rest = json_jq_core::_k_sub(filter[..], 1, filter.len);
     for seg in split(rest, '.') {
         if seg.len == 0 {
             return 1;
@@ -47,7 +47,7 @@ fn filter_values(doc: const u8[:], filter: const u8[:], out: FilterResult&) -> i
         if !ok {
             return 2;
         }
-        cur = cur[vs..ve];
+        cur = json_jq_core::_k_sub(cur, vs, ve);
     }
     if cur.len > 127 {
         return 3;
